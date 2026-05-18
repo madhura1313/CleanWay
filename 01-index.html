@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CleanWay Full App</title>
+
+  <link rel="stylesheet" href="02-style.css">
+</head>
+
+<body>
+
+<div id="loginPage" class="container">
+
+  <h1>CleanWay - Your City, Your Responsibility</h1>
+
+  <div style="position: absolute; top: 20px; right: 20px; font-size: 14px;">
+
+    <label for="languageSelect">
+      <strong>Languages:</strong>
+    </label>
+
+    <select id="languageSelect">
+
+      <option>English</option>
+      <option>हिंदी (Hindi)</option>
+      <option>తెలుగు (Telugu)</option>
+      <option>தமிழ் (Tamil)</option>
+      <option>বাংলা (Bengali)</option>
+      <option>മലയാളം (Malayalam)</option>
+      <option>ਪੰਜਾਬੀ (Punjabi)</option>
+      <option>ગુજરાતી (Gujarati)</option>
+      <option>ଓଡ଼ିଆ (Odia)</option>
+      <option>ಕನ್ನಡ (Kannada)</option>
+
+    </select>
+
+  </div>
+
+  <div class="login-section">
+
+    <div class="citizen-box login-box">
+
+      <h3>Citizen Login</h3>
+
+      <input type="text" id="citizenName" placeholder="Name">
+
+      <input type="email" id="citizenEmail" placeholder="Email">
+
+      <input type="text" id="citizenPhone" placeholder="Phone Number">
+
+      <button onclick="citizenLogin()">Login</button>
+
+    </div>
+
+    <div class="employee-box login-box">
+
+      <h3>Employee Login</h3>
+
+      <input type="text" id="empUser" placeholder="Username">
+
+      <input type="password" id="empPass" placeholder="Password">
+
+      <button onclick="employeeLogin()">Login</button>
+
+    </div>
+
+  </div>
+
+</div>
+
+<div id="citizenPage" class="hidden">
+
+  <div class="top-bar">
+
+    Citizen Dashboard - CleanWay
+
+    <button class="logout-btn" onclick="logout()">
+      Logout
+    </button>
+
+  </div>
+
+  <div class="menu">
+
+    <button onclick="showSection('education')">
+      Education
+    </button>
+
+    <button onclick="showSection('report')">
+      Reporting
+    </button>
+
+    <button onclick="showSection('status')">
+      Status
+    </button>
+
+    <button onclick="showSection('schedule')">
+      Schedule
+    </button>
+
+  </div>
+
+  <div id="education" class="section hidden">
+
+    <h2>Sanitation Education</h2>
+
+    <p>
+      ✅ Dispose waste in bins.<br>
+      ✅ Avoid plastics in drainage.<br>
+      ✅ Clean your area.<br>
+      ✅ Participate in drives.<br>
+      ✅ Educate others
+    </p>
+
+  </div>
+
+  <div id="report" class="section hidden">
+
+    <h2>Report Sanitation Issue</h2>
+
+    <textarea id="complaintText" placeholder="Describe your issue..."></textarea>
+
+    <select id="issueSeverity">
+
+      <option value="Severe">Severe</option>
+      <option value="Moderate">Moderate</option>
+      <option value="Low">Low</option>
+
+    </select>
+
+    <input type="file" id="complaintImage" accept="image/*">
+
+    <button class="submit-btn" onclick="submitComplaint()">
+      Submit Complaint
+    </button>
+
+    <div id="submittedReports"></div>
+
+  </div>
+
+  <div id="status" class="section hidden">
+
+    <h2>Sanitation Status</h2>
+
+    <p>
+      ✅ Garbage Cleaned: 90%<br>
+      ✅ Drainage Cleared: 85%<br>
+      ✅ Roads Swept: 70%
+    </p>
+
+  </div>
+
+  <div id="schedule" class="section hidden">
+
+    <h2>Sanitation Schedule</h2>
+
+    <button class="submit-btn" onclick="generateSchedule()">
+      Generate Schedule
+    </button>
+
+    <p id="scheduleResult"></p>
+
+  </div>
+
+</div>
+
+<div id="employeePage" class="hidden">
+
+  <div class="top-bar">
+
+    Employee Dashboard - CleanWay
+
+    <button class="logout-btn" onclick="logout()">
+      Logout
+    </button>
+
+  </div>
+
+  <div class="menu">
+
+    <button onclick="showEmpSection('empReports')">
+      Report List
+    </button>
+
+    <button onclick="generateEmpSchedule()">
+      Schedule
+    </button>
+
+    <button onclick="showEmpSection('empLocation')">
+      Location
+    </button>
+
+  </div>
+
+  <div id="empReports" class="section hidden">
+
+    <h2>Received Reports</h2>
+
+    <div id="reportList"></div>
+
+  </div>
+
+  <div id="empSchedule" class="section hidden">
+
+    <h2>Generated Schedule</h2>
+
+    <p id="empScheduleText"></p>
+
+  </div>
+
+  <div id="empLocation" class="section hidden">
+
+    <h2>Work Location: Visakhapatnam</h2>
+
+    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3798.173839275391!2d83.22316087494553!3d17.830483883134274!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a396734250bd4c5%3A0x9e04e9a77e37f92a!2sVisakhapatnam%2C%20Mudapaka%2C%20Andhra%20Pradesh%20531173!5e0!3m2!1sen!2sin!4v1754735332439!5m2!1sen!2sin"></iframe>
+
+  </div>
+
+</div>
+
+<script src="03-script.js"></script>
+
+</body>
+</html>
